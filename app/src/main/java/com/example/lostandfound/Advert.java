@@ -12,4 +12,6 @@ public class Advert {
     public String location;
     public String imageUri;
     public String postedAt;
+    public double latitude;
+    public double longitude;
 }

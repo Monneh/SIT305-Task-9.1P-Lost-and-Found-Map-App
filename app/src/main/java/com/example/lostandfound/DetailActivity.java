@@ -2,6 +2,7 @@ package com.example.lostandfound;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
@@ -45,6 +46,7 @@ public class DetailActivity extends Activity {
         TextView description = findViewById(R.id.detailDescription);
         TextView backArrow = findViewById(R.id.backArrow);
         TextView badge = findViewById(R.id.detailBadge);
+        Button viewOnMapButton = findViewById(R.id.viewOnMapButton);
         Button removeButton = findViewById(R.id.removeButton);
 
         image.setImageURI(Uri.parse(advert.imageUri));
@@ -59,6 +61,11 @@ public class DetailActivity extends Activity {
         phone.setText(advert.phone);
         description.setText(advert.description);
         backArrow.setOnClickListener(v -> finish());
+        viewOnMapButton.setOnClickListener(v -> {
+            Intent intent = new Intent(this, MapActivity.class);
+            intent.putExtra(MapActivity.EXTRA_FOCUS_ADVERT_ID, advert.id);
+            startActivity(intent);
+        });
         removeButton.setOnClickListener(v -> confirmRemove());
     }
 

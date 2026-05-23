@@ -11,7 +11,7 @@ import java.util.List;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String DATABASE_NAME = "lost_found.db";
-    public static final int DATABASE_VERSION = 2;
+    public static final int DATABASE_VERSION = 3;
 
     public static final String TABLE_ADVERTS = "adverts";
     public static final String COL_ID = "_id";
@@ -25,6 +25,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COL_LOCATION = "location";
     public static final String COL_IMAGE_URI = "image_uri";
     public static final String COL_POSTED_AT = "posted_at";
+    public static final String COL_LATITUDE = "latitude";
+    public static final String COL_LONGITUDE = "longitude";
 
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
@@ -43,7 +45,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 + COL_ITEM_DATE + " TEXT NOT NULL, "
                 + COL_LOCATION + " TEXT NOT NULL, "
                 + COL_IMAGE_URI + " TEXT NOT NULL, "
-                + COL_POSTED_AT + " TEXT NOT NULL)");
+                + COL_POSTED_AT + " TEXT NOT NULL, "
+                + COL_LATITUDE + " REAL NOT NULL, "
+                + COL_LONGITUDE + " REAL NOT NULL)");
     }
 
     @Override
@@ -65,6 +69,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         values.put(COL_LOCATION, advert.location);
         values.put(COL_IMAGE_URI, advert.imageUri);
         values.put(COL_POSTED_AT, advert.postedAt);
+        values.put(COL_LATITUDE, advert.latitude);
+        values.put(COL_LONGITUDE, advert.longitude);
         return db.insert(TABLE_ADVERTS, null, values);
     }
 
@@ -113,6 +119,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         advert.location = cursor.getString(cursor.getColumnIndexOrThrow(COL_LOCATION));
         advert.imageUri = cursor.getString(cursor.getColumnIndexOrThrow(COL_IMAGE_URI));
         advert.postedAt = cursor.getString(cursor.getColumnIndexOrThrow(COL_POSTED_AT));
+        advert.latitude = cursor.getDouble(cursor.getColumnIndexOrThrow(COL_LATITUDE));
+        advert.longitude = cursor.getDouble(cursor.getColumnIndexOrThrow(COL_LONGITUDE));
         return advert;
     }
 }

@@ -14,8 +14,10 @@ public class MainActivity extends Activity {
 
         Button createAdvertButton = findViewById(R.id.createAdvertButton);
         Button showItemsButton = findViewById(R.id.showItemsButton);
+        Button showMapButton = findViewById(R.id.showMapButton);
 
         createAdvertButton.setOnClickListener(v -> startActivity(new Intent(this, CreateAdvertActivity.class)));
         showItemsButton.setOnClickListener(v -> startActivity(new Intent(this, AdvertListActivity.class)));
+        showMapButton.setOnClickListener(v -> startActivity(new Intent(this, MapActivity.class)));
     }
 }

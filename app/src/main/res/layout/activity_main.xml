@@ -56,6 +56,15 @@
         android:text="☰  Browse Items"
         android:textColor="@color/text_primary" />
 
+    <Button
+        android:id="@+id/showMapButton"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/button_secondary"
+        android:text="⌖  Show On Map"
+        android:textColor="@color/text_primary" />
+
     <Space
         android:layout_width="match_parent"
         android:layout_height="0dp"

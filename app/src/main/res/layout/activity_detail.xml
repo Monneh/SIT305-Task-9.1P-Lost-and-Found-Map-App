@@ -242,10 +242,23 @@
         </LinearLayout>
 
         <Button
-            android:id="@+id/removeButton"
+            android:id="@+id/viewOnMapButton"
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:layout_marginTop="20dp"
+            android:background="@drawable/button_outline"
+            android:drawableLeft="@drawable/ic_map"
+            android:drawablePadding="8dp"
+            android:gravity="center"
+            android:text="View On Map"
+            android:textColor="@color/primary"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/removeButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
             android:background="@drawable/button_danger_outline"
             android:drawablePadding="8dp"
             android:drawableLeft="@drawable/ic_trash"
